@@ -36,6 +36,7 @@ Pada `rclone` versi terbaru, *shared `client_id`* bawaan sudah dipensiunkan sehi
 | **3. Setup OAuth Consent Screen** | Masuk **Google Auth Platform / OAuth consent screen**, pilih **External**, isi App name (mis. `Odoo Backup`) dan email kontak Anda, lalu simpan. |
 | **4. Tambahkan Test User *(Wajib)*** | Masuk menu **Audience -> Test users -> + Add users**, lalu masukkan **alamat email Google Anda** yang akan dipakai menyimpan backup. *(Jika terlewat, login OAuth akan ditolak dengan error `403 access_denied`).* |
 | **5. Buat Desktop App Client** | Masuk **Clients / Credentials -> Create OAuth client**, pilih Application type **Desktop app**, beri nama `rclone`, lalu simpan **Client ID** dan **Client Secret** yang muncul. |
+| **6. Publish App *(Wajib)*** | Selama status OAuth masih *Testing*, refresh token Google **otomatis expired tiap 7 hari**. Agar permanen:<br>1. Masuk menu **Branding**, isi *Application home page* & *Privacy policy link* (mis. URL repo GitHub Anda), dan pada **Authorized domains** isi nama domainnya saja tanpa `https://` (mis. `github.com`), lalu klik **Save**.<br>2. Masuk menu **Audience**, klik **Publish app** -> **Confirm** *(100% gratis; jika muncul **Verification Center**, abaikan saja karena untuk pemakaian sendiri/internal)*. |
 
 ---
 
@@ -45,7 +46,7 @@ Pada `rclone` versi terbaru, *shared `client_id`* bawaan sudah dipensiunkan sehi
 | :--- | :--- |
 | **Laptop / Mesin dengan Browser** | Jalankan `rclone config` -> `n` (New remote) -> nama remote (mis. `gdrive`) -> pilih `drive` (Google Drive) -> masukkan `client_id` & `client_secret` -> `scope` pilih `1` -> `service_account_file` tekan `Enter` -> `Edit advanced config?` jawab `n` -> `Use web browser to automatically authenticate?` jawab **`y`** -> login & klik Allow di browser -> `Shared Drive?` jawab `n` -> `Keep remote?` jawab `y` -> `q` untuk keluar. |
 | **Server Produksi Headless (Tanpa Browser)** | 1. Di laptop yang punya browser, jalankan `rclone authorize "drive" "<client_id>" "<client_secret>"` lalu login Google dan salin token JSON hasilnya.<br>2. Di server, jalankan `rclone config` seperti di atas, namun saat `Use web browser to automatically authenticate?` jawab **`n`**, lalu paste token JSON dari laptop. |
-| **Verifikasi Koneksi** | Jalankan `rclone lsd gdrive:` (ganti `gdrive:` sesuai nama remote Anda) dan pastikan daftar folder Drive tampil tanpa error. |
+| **Verifikasi Koneksi** | Jalankan `rclone lsd gdrive:` (ganti `gdrive:` sesuai nama remote Anda) dan pastikan daftar folder Drive tampil tanpa error. *(Jika sebelumnya sudah terlanjur login saat OAuth masih berstatus Testing, jalankan `rclone config reconnect gdrive:` sekali setelah **Publish app** agar token tidak expired setelah 7 hari).* |
 
 ---
 
