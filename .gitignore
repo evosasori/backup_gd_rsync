@@ -1,0 +1,9 @@
+*.env
+!example.env
+local_backups/
+*.log
+*.dump
+*.tar.gz
+*.zip
+*.snar
+.staging_*
