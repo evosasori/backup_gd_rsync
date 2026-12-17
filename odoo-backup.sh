@@ -96,7 +96,16 @@ INC_BASE_CYCLE_DAYS="${INC_BASE_CYCLE_DAYS:-7}"
 RESTIC_PASSWORD="${RESTIC_PASSWORD:-}"
 RCLONE_REMOTE="${RCLONE_REMOTE:?RCLONE_REMOTE wajib diisi di $CONFIG_FILE}"
 RETENTION_DAYS="${RETENTION_DAYS:-5}"
+DRIVE_PERMANENT_DELETE="${DRIVE_PERMANENT_DELETE:-true}"
 LOCAL_RETENTION_DAYS="${LOCAL_RETENTION_DAYS:-2}"
+
+if [[ "${DRIVE_PERMANENT_DELETE,,}" == "true" ]]; then
+    export RCLONE_DRIVE_USE_TRASH=false
+    DELETE_MODE_LABEL="permanen"
+else
+    export RCLONE_DRIVE_USE_TRASH=true
+    DELETE_MODE_LABEL="via Trash"
+fi
 LOCAL_BACKUP_DIR="${LOCAL_BACKUP_DIR:-/var/backups/odoo}"
 LOG_FILE="${LOG_FILE:-/var/log/odoo-backup.log}"
 TELEGRAM_BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-}"
@@ -283,10 +292,10 @@ apply_rclone_retention() {
     local remote_subpath="$1"
     local age_days="$2"
     if [[ "$DRY_RUN" == true ]]; then
-        log "INFO" "[DRY-RUN] Simulasi retensi Google Drive di '${remote_subpath}' (>${age_days}d)..."
+        log "INFO" "[DRY-RUN] Simulasi retensi Google Drive (${DELETE_MODE_LABEL}) di '${remote_subpath}' (>${age_days}d)..."
         rclone delete "$remote_subpath" --min-age "${age_days}d" --dry-run || true
     else
-        log "INFO" "Menerapkan retensi Google Drive (${age_days} hari) di '${remote_subpath}'..."
+        log "INFO" "Menerapkan retensi Google Drive (${age_days} hari, ${DELETE_MODE_LABEL}) di '${remote_subpath}'..."
         rclone delete "$remote_subpath" --min-age "${age_days}d"
         rclone rmdirs "$remote_subpath" --leave-root >/dev/null 2>&1 || true
     fi

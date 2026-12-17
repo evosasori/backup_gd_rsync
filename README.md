@@ -51,7 +51,7 @@ Pada `rclone` versi terbaru, *shared `client_id`* bawaan sudah dipensiunkan sehi
 
 ## Langkah 4 — Konfigurasi `backup.env` & Pilihan `BACKUP_MODE`
 
-Edit `backup.env` (`nano backup.env`) dan sesuaikan `DB_CONTAINER`, `DB_USER`, `DB_NAME`, `FILESTORE_MODE`, `FILESTORE_PATH`, `RCLONE_REMOTE`, `RETENTION_DAYS`, dan `CRON_SCHEDULE`.
+Edit `backup.env` (`nano backup.env`) dan sesuaikan `DB_CONTAINER`, `DB_USER`, `DB_NAME`, `FILESTORE_MODE`, `FILESTORE_PATH`, `RCLONE_REMOTE`, `RETENTION_DAYS`, `DRIVE_PERMANENT_DELETE` (`true` = hapus permanen / bypass Trash Google Drive agar kuota langsung lega; `false` = pindah ke Trash 30 hari), dan `CRON_SCHEDULE`.
 
 | `BACKUP_MODE` | Struktur di Google Drive & Karakteristik |
 | :--- | :--- |
